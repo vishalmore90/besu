@@ -36,6 +36,7 @@
 - Use a non-zero exit code when Besu shuts down after detecting disk-full errors in RocksDB transactions or log bloom cache I/O, allowing process managers to restart or alert correctly [#10254](https://github.com/besu-eth/besu/pull/10254)
 
 ### Additions and Improvements
+- Add `debug_traceCallMany` JSON-RPC method for batched call simulation with state chaining; executes multiple calls sequentially against a shared world state (each call sees state changes from previous calls) and returns structLog traces matching `debug_traceCall` output format [#10479](https://github.com/besu-eth/besu/issues/10479)
 - Add `eth_baseFee` JSON-RPC method, returning the calculated base fee of the next block [#10457](https://github.com/besu-eth/besu/pull/10457)
 - Add `eth_getStorageValues` JSON-RPC method for batched reads of multiple storage slots across multiple accounts in a single call [#10259](https://github.com/besu-eth/besu/pull/10259)
 - Add `enableReturnData` parameter to `debug_traceTransaction` and `debug_traceBlockByNumber`, and include `returnData` in `StructLog` when captured; the field is omitted when return data is empty or not captured. [#10172](https://github.com/besu-eth/besu/pull/10172)
